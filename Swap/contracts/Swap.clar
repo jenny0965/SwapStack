@@ -86,6 +86,17 @@
   )
 )
 
+;; Helper function to transfer tokens (would need to be implemented based on token standard)
+(define-private (transfer-tokens (sender principal) (recipient principal) (amount uint) (token-contract principal))
+  ;; This would call the actual token contract transfer function
+  ;; For SIP-010 tokens: (contract-call? token-contract transfer amount sender recipient none)
+  ;; For now, we'll simulate a transfer that could fail
+  (if (> amount u0)
+    (ok true)
+    (err u999) ;; Invalid transfer amount
+  )
+)
+
 ;; Public Functions
 
 ;; Initialize a cross-chain atomic swap
@@ -254,13 +265,6 @@
   )
 )
 
-;; Helper function to transfer tokens (would need to be implemented based on token standard)
-(define-private (transfer-tokens (sender principal) (recipient principal) (amount uint) (token-contract principal))
-  ;; This would call the actual token contract transfer function
-  ;; For SIP-010 tokens: (contract-call? token-contract transfer amount sender recipient none)
-  (ok true) ;; Placeholder - implement actual token transfer logic
-)
-
 ;; Admin Functions
 (define-public (add-supported-token 
   (token principal)
@@ -316,3 +320,4 @@
     
     (ok true)
   )
+)
